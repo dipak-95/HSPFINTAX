@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HPSFINTAX - Coming Soon</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #0c1a2d;
+            color: white;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Background Animation */
+        .bg-animation {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(42, 82, 152, 0.1);
+            animation: float 15s infinite linear;
+        }
+
+        .circle:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .circle:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            top: 70%;
+            left: 80%;
+            animation-delay: 2s;
+        }
+
+        .circle:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            top: 20%;
+            left: 85%;
+            animation-delay: 4s;
+        }
+
+        .circle:nth-child(4) {
+            width: 100px;
+            height: 100px;
+            top: 80%;
+            left: 15%;
+            animation-delay: 6s;
+        }
+
+        .circle:nth-child(5) {
+            width: 70px;
+            height: 70px;
+            top: 60%;
+            left: 5%;
+            animation-delay: 8s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-20px) translateX(10px) rotate(90deg);
+            }
+            50% {
+                transform: translateY(0) translateX(20px) rotate(180deg);
+            }
+            75% {
+                transform: translateY(20px) translateX(10px) rotate(270deg);
+            }
+            100% {
+                transform: translateY(0) translateX(0) rotate(360deg);
+            }
+        }
+
+        /* Main Content */
+        .container {
+            text-align: center;
+            z-index: 10;
+            padding: 20px;
+        }
+
+        /* Logo Animation */
+        .logo {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeInDown 1.5s forwards 0.5s;
+        }
+
+        .logo span {
+            color: #ff6b6b;
+        }
+
+        /* Coming Soon Text */
+        .coming-soon {
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeInUp 1.5s forwards 1s;
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Text Animation */
+        .coming-soon::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #1a73e8, #ff6b6b);
+            bottom: -10px;
+            left: 0;
+            transform: scaleX(0);
+            animation: expandLine 2s forwards 2s;
+        }
+
+        /* Subtitle */
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0;
+            animation: fadeIn 2s forwards 1.5s;
+            color: #a0aec0;
+            letter-spacing: 2px;
+            margin-top: 40px;
+        }
+
+        /* Loader */
+        .loader {
+            width: 80px;
+            height: 80px;
+            border: 5px solid rgba(255, 255, 255, 0.1);
+            border-top: 5px solid #1a73e8;
+            border-radius: 50%;
+            margin: 40px auto;
+            animation: spin 1.5s linear infinite;
+            opacity: 0;
+            animation: spin 1.5s linear infinite, fadeIn 1s forwards 2s;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes expandLine {
+            from {
+                transform: scaleX(0);
+            }
+            to {
+                transform: scaleX(1);
+            }
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2.5rem;
+            }
+            
+            .coming-soon {
+                font-size: 3.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .loader {
+                width: 60px;
+                height: 60px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 2rem;
+            }
+            
+            .coming-soon {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 0.9rem;
+            }
+            
+            .loader {
+                width: 50px;
+                height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="bg-animation">
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h1 class="logo">HPS<span>FINTAX</span></h1>
+        <h2 class="coming-soon">COMING SOON</h2>
+        <div class="loader"></div>
+        <p class="subtitle">WE'RE WORKING HARD TO BRING YOU SOMETHING AMAZING</p>
+    </div>
+
+    <script>
+        // Add some interactive effects
+        document.addEventListener('DOMContentLoaded', function() {
+            const circles = document.querySelectorAll('.circle');
+            
+            // Add more dynamic movement to circles on mouse move
+            document.addEventListener('mousemove', function(e) {
+                const x = e.clientX / window.innerWidth;
+                const y = e.clientY / window.innerHeight;
+                
+                circles.forEach((circle, index) => {
+                    const speed = (index + 1) * 0.5;
+                    circle.style.transform = `translate(${x * speed * 10}px, ${y * speed * 10}px)`;
+                });
+            });
+            
+            // Pulsing effect for the coming soon text
+            const comingSoon = document.querySelector('.coming-soon');
+            setInterval(() => {
+                comingSoon.style.transform = 'scale(1.02)';
+                setTimeout(() => {
+                    comingSoon.style.transform = 'scale(1)';
+                }, 500);
+            }, 3000);
+            
+            // Random color change for logo
+            const logo = document.querySelector('.logo span');
+            const colors = ['#ff6b6b', '#1a73e8', '#4ecdc4', '#ffd166', '#06d6a0'];
+            let colorIndex = 0;
+            
+            setInterval(() => {
+                logo.style.color = colors[colorIndex];
+                colorIndex = (colorIndex + 1) % colors.length;
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
